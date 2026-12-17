@@ -20,8 +20,15 @@
   .list { text-align: left; background: var(--cream); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 22px; margin: 0 auto 24px; list-style: none; }
   .list li { margin-bottom: 10px; font-size: 15px; }
   .price-old s { text-decoration: line-through; color: #6B7A82; font-size: 19px; }
-  .price-new { font-size: 50px; font-weight: 900; color: var(--coral); margin: 4px 0 18px; line-height: 1.05; }
-  .cakto-slot { background: #FFF8EB; border: 2px dashed var(--coral); border-radius: 16px; padding: 20px; margin-top: 16px; font-size: 14px; }
+  .price-new { font-size: 50px; font-weight: 900; color: var(--coral); margin: 4px 0 22px; line-height: 1.05; }
+  #cakto-upsell-accept {
+    background-color: #16a34a !important;
+    padding: 18px 32px !important;
+    border-radius: 14px !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 8px 20px rgba(22,163,74,0.28);
+  }
 </style>
 </head>
 <body>
@@ -30,7 +37,7 @@
     <div class="box">
       <span class="pill">Condição Única Pós-Compra • 12 Meses Sem Telas</span>
       <h1>O Kit Pequeno Traço™ cuida dos próximos 30 dias... Mas e as férias, feriados e fins de semana do ano inteiro?</h1>
-      <p class="lead">Adicione agora a <strong>Biblioteca Anual Casa Criativa™</strong> ao seu pedido e garanta atividades sazonais para os <strong>12 meses do ano</strong> + <strong>60 experimentos científicos caseiros</strong> + <strong>laboratório de leitura fluente</strong> por apenas <strong>R$ 57,00</strong>.</p>
+      <p class="lead">Adicione agora a <strong>Biblioteca Anual Casa Criativa™</strong> ao seu pedido com <strong>1 clique</strong> e garanta atividades sazonais para os <strong>12 meses do ano</strong> + <strong>60 experimentos científicos caseiros</strong> + <strong>laboratório de leitura fluente</strong> por apenas <strong>R$ 57,00</strong>.</p>
       <img class="cover" src="assets/capa-upsell-casa-criativa-500x500.png" alt="Biblioteca Anual Casa Criativa">
       <ul class="list">
         <li>✅ <strong>12 Packs Temáticos Sazonais (26 pág. PDF):</strong> Janeiro a Dezembro (Férias, Páscoa, São João, Folclore, Primavera, Natal e mais).</li>
@@ -40,10 +47,42 @@
       </ul>
       <div class="price-old"><s>De R$ 147,00</s> por apenas</div>
       <div class="price-new">R$ 57,00</div>
-      <div class="cakto-slot">
-        <strong>Espaço do Botão One-Click Upsell da Cakto:</strong><br>
-        Cole aqui o código HTML gerado em <em>Cakto → Kit Pequeno Traço™ → Upsell e Downsell → Gerador De Upsell</em> apontando para o produto <strong>Biblioteca Anual Casa Criativa™</strong> (`R$ 57,00`).
+
+      <div style="text-align: center">
+        <button id="cakto-upsell-accept" style="background-color: #16a34a; padding: 12px 24px; border-radius: 8px; color: #fff; cursor: pointer; font-weight: 600; font-size: 16px; border: none">
+          SIM! QUERO ADICIONAR A BIBLIOTECA ANUAL POR R$ 57,00
+        </button>
+        <p id="cakto-upsell-reject" style="color: #6b7280; margin: 16px auto 0; cursor: pointer; font-size: 14px; text-decoration: underline">
+          Não, obrigado. Quero seguir apenas com o Kit Pequeno Traço™.
+        </p>
       </div>
+
+      <script>
+        const acceptButton = document.getElementById("cakto-upsell-accept");
+        const rejectButton = document.getElementById("cakto-upsell-reject");
+
+        acceptButton.addEventListener("click", () => {
+          const url = new URL(location.href);
+          const params = url.searchParams;
+          const orderRef = params.get("orderRef");
+          if (orderRef) {
+            location.href = `https://app.cakto.com.br/upsell/?offer_id=uwwyxk2_1490266&accept=true&orderRef=${orderRef}`;
+          } else {
+            location.href = "https://pay.cakto.com.br/uwwyxk2_1490266";
+          }
+        });
+
+        rejectButton.addEventListener("click", () => {
+          const url = new URL(location.href);
+          const params = url.searchParams;
+          const orderRef = params.get("orderRef");
+          if (orderRef) {
+            location.href = `https://app.cakto.com.br/upsell/?offer_id=uwwyxk2_1490266&accept=false&orderRef=${orderRef}`;
+          } else {
+            location.href = "index.html";
+          }
+        });
+      </script>
     </div>
   </div>
 </body>
