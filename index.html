@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Pequeno Traço™ — Sistema 15 Minutos Sem Telas (3 a 7 anos)</title>
+<meta name="description" content="4 cadernos progressivos prontos para imprimir (110 páginas em PDF) que destravam a coordenação motora, letras, sílabas e foco longe das telas.">
+<style>
+  :root {
+    --cream: #FAF6EE;
+    --teal: #1F4E5F;
+    --teal-dark: #153743;
+    --coral: #E06D53;
+    --coral-hover: #cc5a40;
+    --mustard: #F2B84B;
+    --sage: #5B8C75;
+    --plum: #7D6B91;
+    --ink: #263238;
+    --muted: #546E7A;
+    --border: #E5DDD0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .topbar {
+    background: var(--teal);
+    color: var(--cream);
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+  .container { max-width: 1020px; margin: 0 auto; padding: 28px 18px 64px; }
+  .hero {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 26px;
+    padding: 36px 28px;
+    box-shadow: 0 14px 36px rgba(31,78,95,0.07);
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 28px;
+    align-items: center;
+  }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 26px 18px; }
+  }
+  .pill {
+    display: inline-block;
+    background: var(--mustard);
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(27px, 4vw, 42px);
+    line-height: 1.12;
+    color: var(--teal);
+    margin: 14px 0 14px;
+    font-weight: 900;
+  }
+  .sub { font-size: 17px; color: var(--muted); margin: 0 0 18px; }
+  .hero-list {
+    list-style: none; padding: 0; margin: 0 0 22px;
+    display: flex; flex-direction: column; gap: 8px;
+    font-weight: 700; color: var(--teal); font-size: 15px;
+  }
+  .hero-img {
+    width: 100%; max-width: 400px; margin: 0 auto; display: block;
+    border-radius: 22px; border: 3px solid var(--border);
+    box-shadow: 0 12px 28px rgba(31,78,95,0.12);
+  }
+  .btn {
+    display: inline-block;
+    background: var(--coral);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 17px;
+    padding: 18px 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(224,109,83,0.32);
+    transition: transform .15s ease, background .15s ease;
+    text-align: center;
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--coral-hover); }
+  .btn-sub { font-size: 12.5px; color: var(--muted); margin-top: 10px; font-weight: 600; }
+
+  section { margin-top: 52px; }
+  h2 {
+    font-size: clamp(23px, 3.2vw, 33px);
+    color: var(--teal);
+    text-align: center;
+    margin: 0 0 10px;
+    font-weight: 900;
+    line-height: 1.18;
+  }
+  .sec-lead {
+    text-align: center; color: var(--muted); max-width: 720px;
+    margin: 0 auto 24px; font-size: 16px;
+  }
+  .card {
+    background: #FFFFFF; border: 2px solid var(--border);
+    border-radius: 20px; padding: 24px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+
+  .pain-box {
+    background: #FFFFFF; border-left: 6px solid var(--coral);
+    border-radius: 18px; padding: 24px 26px;
+    border-top: 2px solid var(--border); border-right: 2px solid var(--border); border-bottom: 2px solid var(--border);
+  }
+  .pain-list li { margin-bottom: 8px; }
+  .callout {
+    background: #FFF8EB; border: 2px dashed var(--mustard);
+    border-radius: 16px; padding: 18px 20px; margin-top: 18px;
+  }
+
+  .step-num {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--teal); color: var(--cream);
+    font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block; color: #FFFFFF; font-size: 11px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase;
+  }
+  .card h3 { margin: 0 0 8px; color: var(--teal); font-size: 19px; }
+  .card p { margin: 0; font-size: 14.5px; color: #37474F; }
+
+  .for-yes { border-top: 6px solid var(--sage); }
+  .for-no { border-top: 6px solid var(--coral); }
+
+  .bonus-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF9EE 100%);
+    border: 2px solid var(--mustard);
+  }
+
+  .offer-box {
+    background: #FFFFFF;
+    border: 4px solid var(--teal);
+    border-radius: 26px;
+    padding: 36px 26px;
+    text-align: center;
+    box-shadow: 0 18px 42px rgba(31,78,95,0.12);
+  }
+  .offer-items {
+    text-align: left; max-width: 620px; margin: 18px auto 24px;
+    background: var(--cream); border-radius: 16px; padding: 18px 22px;
+    border: 1.5px solid var(--border); list-style: none;
+  }
+  .offer-items li { margin-bottom: 8px; font-weight: 700; font-size: 14.5px; }
+  .price-old { font-size: 20px; color: var(--muted); }
+  .price-old s { text-decoration: line-through; }
+  .price-new { font-size: 56px; font-weight: 900; color: var(--coral); line-height: 1.05; margin: 6px 0; }
+
+  .guarantee {
+    background: #FFFFFF; border: 2px solid var(--sage);
+    border-radius: 20px; padding: 26px; display: flex; gap: 20px; align-items: center;
+  }
+  @media (max-width: 680px) { .guarantee { flex-direction: column; text-align: center; } }
+  .seal {
+    flex-shrink: 0; width: 108px; height: 108px; border-radius: 50%;
+    background: var(--sage); color: #FFFFFF; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-weight: 900;
+  }
+
+  details.faq-item {
+    background: #FFFFFF; border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 16px 20px; margin-bottom: 10px;
+  }
+  details.faq-item summary {
+    font-weight: 800; color: var(--teal); cursor: pointer; font-size: 15.5px;
+  }
+  details.faq-item p { margin: 10px 0 0; font-size: 14.5px; color: #37474F; }
+
+  footer { text-align: center; padding: 30px 16px 10px; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="topbar">PARA PAIS DE CRIANÇAS DE 3 A 7 ANOS • ACESSO IMEDIATO EM PDF (110 PÁGINAS)</div>
+
+  <div class="container">
+    <!-- 1. HERO -->
+    <div class="hero">
+      <div>
+        <span class="pill">Sistema 15 Minutos Sem Telas</span>
+        <h1>Troque a briga pelo celular por 15 minutos diários de concentração e prazer no papel.</h1>
+        <p class="sub">Conheça o <strong>Kit Pequeno Traço™</strong>: um sistema progressivo em <strong>4 cadernos prontos para imprimir</strong> que desenvolve coordenação motora, firmeza no lápis, letras, primeiras sílabas e foco longe das telas — <strong>mesmo sem tempo ou experiência pedagógica.</strong></p>
+        <ul class="hero-list">
+          <li>✅ 15 minutos por dia com começo, meio e fim</li>
+          <li>✅ 4 Fases Progressivas (de 3 a 7 anos)</li>
+          <li>✅ Pagamento único de R$ 37,00 • Acesso vitalício</li>
+        </ul>
+        <a class="btn" href="https://pay.cakto.com.br/wn82szi_1490217">QUERO O KIT PEQUENO TRAÇO™ POR R$ 37,00</a>
+        <div class="btn-sub">Entrega automática no e-mail • Garantia incondicional de 7 dias</div>
+      </div>
+      <div>
+        <img class="hero-img" src="assets/produto-kit-pequeno-traco-500x500.png" alt="Kit Pequeno Traço - 4 Cadernos Progressivos">
+      </div>
+    </div>
+
+    <!-- 2. PROBLEMA -->
+    <section>
+      <h2>Você também sente esse aperto no peito no fim do dia?</h2>
+      <p class="sec-lead">Você chega cansado ou tenta resolver as tarefas da casa... e a única forma de ter 20 minutos de paz parece ser entregar o celular ou ligar a TV.</p>
+      <div class="pain-box">
+        <ul class="pain-list">
+          <li>A criança fica <strong>agitada, impaciente ou chorosa</strong> na hora de desligar a tela;</li>
+          <li>O foco para brincar com lápis e papel dura menos de 3 minutos;</li>
+          <li>Na hora de pegar no lápis, o traço sai trêmulo ou ela diz <em>"não consigo"</em> e desiste rápido;</li>
+          <li>Você não tem horas sobrando para garimpar atividades soltas e organizar por idade.</li>
+        </ul>
+        <div class="callout">
+          <strong>Por que baixar "milhares de PDFs soltos" também não resolve?</strong><br>
+          Quando uma criança de 3 a 6 anos recebe uma folha aleatória difícil demais para a mão dela, ela se frustra em dois minutos — e pede o tablet de volta. O cérebro infantil precisa de <strong>vitórias pequenas em sequência</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOLUÇÃO -->
+    <section>
+      <h2>A Escada do Pequeno Traço™ em 4 Degraus</h2>
+      <p class="sec-lead">Em vez de folhas bagunçadas, o kit conduz seu filho passo a passo para ganhar confiança a cada página concluída:</p>
+      <div class="grid-4">
+        <div class="card"><span class="step-num">1</span><h3>Mão Firme</h3><p>Aquece os dedos e o punho com linhas retas, ondas, espirais, formas e labirintos amplos.</p></div>
+        <div class="card"><span class="step-num" style="background:var(--coral);">2</span><h3>Traço Vivo</h3><p>Conecta o controle motor às 5 vogais e às 26 letras (A–Z) com palavra ilustrada e 3 níveis de pontilhado.</p></div>
+        <div class="card"><span class="step-num" style="background:var(--sage);">3</span><h3>Primeiras Sílabas</h3><p>Transforma letras soltas em leitura brincante com 14 famílias silábicas, caça-palavras e mini-frases.</p></div>
+        <div class="card"><span class="step-num" style="background:var(--plum);">4</span><h3>Foco &amp; Desafios</h3><p>Sustenta a atenção plena sem tela com jogos das 5 diferenças, simetria, sombras e desenho guiado.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFÍCIOS -->
+    <section>
+      <h2>O que muda na rotina da sua casa</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Menos telas sem birra</h3><p>Em vez de apenas proibir o celular, você coloca uma missão atraente e pronta na mesa.</p></div>
+        <div class="card"><h3>Mão mais firme no lápis</h3><p>Fortalecimento gradual da coordenação motora fina para escrever com mais conforto.</p></div>
+        <div class="card"><h3>Descoberta leve das letras</h3><p>Associação visual e sonora das letras e sílabas sem pressão escolar chata.</p></div>
+        <div class="card"><h3>Mais calma e atenção</h3><p>Atividades pensadas para desacelerar a mente agitada pelo excesso de vídeos curtos.</p></div>
+        <div class="card"><h3>15 min de conexão real</h3><p>Um ritual diário positivo que gera orgulho na criança e alívio nos pais.</p></div>
+        <div class="card"><h3>Impressão econômica</h3><p>Funciona em cores ou preto e branco, em casa, papelaria ou pasta reutilizável.</p></div>
+      </div>
+    </section>
+
+    <!-- 5. O QUE RECEBE -->
+    <section>
+      <h2>O que você recebe imediatamente (110 páginas em 6 PDFs)</h2>
+      <div class="grid-2">
+        <div class="card"><span class="badge" style="background:var(--sage);">Caderno 1 • 20 Páginas</span><h3>Fase 1: Mão Firme &amp; Coordenação Motora</h3><p>Caminhos temáticos horizontais e verticais, ondas, zigue-zagues, espirais, formas geométricas e 3 labirintos amigáveis.</p></div>
+        <div class="card"><span class="badge" style="background:var(--coral);">Caderno 2 • 32 Páginas</span><h3>Fase 2: Traço Vivo — Vogais &amp; Alfabeto</h3><p>As 5 vogais + todas as 26 letras do alfabeto (A–Z) em letra bastão clara, palavra ilustrada, 3 tamanhos de treino e revisão.</p></div>
+        <div class="card"><span class="badge" style="background:var(--teal);">Caderno 3 • 22 Páginas</span><h3>Fase 3: Primeiras Sílabas &amp; Leitura</h3><p>14 famílias silábicas (B a Z), completar palavras com figuras, ligar palavra-desenho, caça-palavras e mini-frases.</p></div>
+        <div class="card"><span class="badge" style="background:var(--plum);">Caderno 4 • 20 Páginas</span><h3>Fase 4: Foco, Lógica &amp; Desafios</h3><p>4 jogos das 5 diferenças, sequências lógicas, pareamento de sombras, simetria na malha, labirintos e desenho em 4 passos.</p></div>
+      </div>
+    </section>
+
+    <!-- 6. COMO FUNCIONA -->
+    <section>
+      <h2>Como funciona em 3 passos simples</h2>
+      <div class="grid-3">
+        <div class="card"><span class="step-num">1</span><h3>Acesso no E-mail</h3><p>Confirmou o pagamento? Você recebe o link imediato para baixar os 6 PDFs no celular ou computador.</p></div>
+        <div class="card"><span class="step-num">2</span><h3>Impressão Flexível</h3><p>Imprima apenas 3 a 5 folhas por semana em casa ou na papelaria (em colorido ou preto e branco).</p></div>
+        <div class="card"><span class="step-num">3</span><h3>Ritual de 15 Minutos</h3><p>Abra o caderno da fase do seu filho e comemore cada página concluída colando um selo no Mapa!</p></div>
+      </div>
+    </section>
+
+    <!-- 7. PARA QUEM É -->
+    <section>
+      <h2>Este kit é para você?</h2>
+      <div class="grid-2">
+        <div class="card for-yes">
+          <h3>✓ É ideal para você se:</h3>
+          <ul style="padding-left:18px;margin:8px 0 0;">
+            <li>Tem filho, neto ou aluno entre <strong>3 e 7 anos</strong>;</li>
+            <li>Quer reduzir o tempo de celular/tablet de forma prática;</li>
+            <li>Prefere etapas organizadas em vez de folhas soltas sem ordem;</li>
+            <li>Quer começar hoje mesmo pagando um valor acessível.</li>
+          </ul>
+        </div>
+        <div class="card for-no">
+          <h3>✕ Não é para você se:</h3>
+          <ul style="padding-left:18px;margin:8px 0 0;">
+            <li>Procura um curso longo em vídeo para assistir por horas;</li>
+            <li>Espera mágica sem separar 15 minutos nos primeiros dias;</li>
+            <li>Busca acompanhamento clínico médico ou fonoaudiológico especializado.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BÔNUS -->
+    <section>
+      <h2>2 Bônus Inclusos Hoje Sem Custo Adicional</h2>
+      <div class="grid-2">
+        <div class="card bonus-card">
+          <span class="badge" style="background:var(--mustard);color:var(--ink);">Bônus 1 • 12 Páginas PDF</span>
+          <h3>Guia Prático dos Pais: 15 Minutos Sem Telas</h3>
+          <p>Regra da substituição sem birra, Cantinho de Papel em 3 min, roteiro por idade (3–4, 5 e 6–7 anos), plano semanal pronto, truque da pasta reutilizável e 6 frases que destravam a criança.</p>
+        </div>
+        <div class="card bonus-card">
+          <span class="badge" style="background:var(--mustard);color:var(--ink);">Bônus 2 • 4 Páginas PDF</span>
+          <h3>Mapa de Conquistas 30 Dias, Selos &amp; Certificado</h3>
+          <p>Trilha visual gamificada para colar na geladeira, cartela de selos coloridos e versão P&amp;B para colorir + Certificado Oficial personalizável "Pequeno Traço".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. OFERTA -->
+    <section id="oferta">
+      <div class="offer-box">
+        <span class="pill">Oferta Completa • Acesso Vitalício</span>
+        <h2 style="margin-top:12px;">Leve os 4 Cadernos + 2 Bônus Exclusivos Hoje</h2>
+        <ul class="offer-items">
+          <li>✓ Caderno 1 — Fase 1: Mão Firme &amp; Coordenação Motora (20 pág.)</li>
+          <li>✓ Caderno 2 — Fase 2: Traço Vivo — Vogais &amp; Alfabeto (32 pág.)</li>
+          <li>✓ Caderno 3 — Fase 3: Primeiras Sílabas &amp; Leitura (22 pág.)</li>
+          <li>✓ Caderno 4 — Fase 4: Foco, Lógica &amp; Desafios (20 pág.)</li>
+          <li>✓ Bônus 1 — Guia Prático dos Pais 15 Minutos Sem Telas (12 pág.)</li>
+          <li>✓ Bônus 2 — Mapa 30 Dias + Selos + Certificado Oficial (4 pág.)</li>
+        </ul>
+        <div class="price-old"><s>De R$ 97,00</s> por apenas</div>
+        <div class="price-new">R$ 37,00</div>
+        <p style="margin:4px 0 22px;color:var(--muted);font-weight:600;">pagamento único • acesso vitalício • liberação imediata no Pix ou cartão</p>
+        <a class="btn" href="https://pay.cakto.com.br/wn82szi_1490217">SIM! QUERO GARANTIR POR R$ 37,00</a>
+        <div class="btn-sub">Compra 100% segura processada pela Cakto • Sem mensalidade</div>
+      </div>
+    </section>
+
+    <!-- 10. GARANTIA -->
+    <section>
+      <div class="guarantee">
+        <div class="seal"><span style="font-size:32px;line-height:1;">7</span><span style="font-size:12px;">DIAS DE<br>GARANTIA</span></div>
+        <div>
+          <h3 style="margin:0 0 6px;color:var(--teal);font-size:21px;">Risco Zero por 7 Dias (Garantia Incondicional)</h3>
+          <p style="margin:0;font-size:15px;color:#37474F;">Baixe os 6 arquivos, imprima as primeiras folhas e teste os 15 minutos com seu filho em casa. Se por qualquer motivo sentir que o material não atendeu às suas expectativas, basta solicitar o reembolso dentro de 7 dias corridos (em total respeito ao Art. 49 do CDC) e devolvemos 100% do valor pago.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section>
+      <h2>Perguntas Frequentes</h2>
+      <details class="faq-item"><summary>1. Como recebo o material após comprar?</summary><p>Assim que o pagamento for confirmado, você recebe automaticamente no e-mail cadastrado o link de acesso para baixar todos os 6 arquivos em PDF.</p></details>
+      <details class="faq-item"><summary>2. O pagamento é mensal ou único?</summary><p>Pagamento único de R$ 37,00, sem nenhuma assinatura ou cobrança recorrente, com acesso vitalício aos arquivos.</p></details>
+      <details class="faq-item"><summary>3. Meu filho tem 3 anos (ou já tem 7). Vai funcionar?</summary><p>Sim! Crianças de 3 a 4 anos começam pela Fase 1 (coordenação motora) e Vogais; crianças de 5 a 7 anos avançam pelo alfabeto, sílabas (Fase 3) e lógica/simetria (Fase 4).</p></details>
+      <details class="faq-item"><summary>4. Não tenho impressora em casa. E agora?</summary><p>Você pode enviar o PDF por WhatsApp para qualquer papelaria ou copiadora do bairro imprimir apenas as folhas da semana. O material também fica nítido em preto e branco.</p></details>
+      <details class="faq-item"><summary>5. Posso imprimir quantas vezes quiser?</summary><p>Sim! Para uso com seus filhos em casa, você pode reimprimir suas páginas favoritas quantas vezes precisar ou usar pasta plástica com canetinha apagável.</p></details>
+      <details class="faq-item"><summary>6. Os materiais são enviados pelos Correios?</summary><p>Não. É um kit 100% digital em PDF de alta resolução para você economizar frete e começar ainda hoje.</p></details>
+    </section>
+
+    <!-- 12. CTA FINAL -->
+    <section style="text-align:center;">
+      <h2>15 minutos de papel valem mais do que horas de tela.</h2>
+      <p class="sec-lead">Garanta agora o Kit Pequeno Traço™ completo (110 páginas em PDF + 2 Bônus) por apenas R$ 37,00.</p>
+      <a class="btn" href="https://pay.cakto.com.br/wn82szi_1490217">QUERO COMEÇAR HOJE POR R$ 37,00</a>
+    </section>
+  </div>
+
+  <footer>
+    Kit Pequeno Traço™ • Material educativo digital complementar • Suporte: elysson.sp@gmail.com • Produtor: Elison Rian
+  </footer>
+</body>
+</html>
