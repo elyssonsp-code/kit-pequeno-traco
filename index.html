@@ -63,46 +63,53 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
     background: var(--teal-dark);
     color: var(--cream);
     text-align: center;
-    padding: 9px 16px;
-    font-size: 12.5px;
+    padding: 8px 12px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
   }
   .topbar span { color: var(--mustard); font-weight: 800; }
   .navbar {
-    background: rgba(250,246,238,0.92);
+    background: rgba(250,246,238,0.94);
     backdrop-filter: blur(10px);
     border-bottom: 1.5px solid var(--border);
     position: sticky; top: 0; z-index: 40;
   }
   .nav-inner {
-    max-width: 1080px; margin: 0 auto; padding: 12px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    max-width: 1080px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .brand {
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 20px; color: var(--teal);
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 19px; color: var(--teal);
     text-decoration: none;
   }
   .brand-dot {
-    width: 34px; height: 34px; border-radius: 10px; background: var(--coral); color: #fff;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
+    width: 32px; height: 32px; border-radius: 9px; background: var(--coral); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
   }
   .nav-cta {
-    background: var(--teal); color: #fff; text-decoration: none; font-weight: 800;
-    font-size: 13.5px; padding: 10px 18px; border-radius: 10px; transition: background .15s; white-space: nowrap; flex-shrink: 0;
+    background: var(--coral); color: #fff; text-decoration: none; font-weight: 800;
+    font-size: 13px; padding: 9px 15px; border-radius: 10px; transition: background .15s; white-space: nowrap; flex-shrink: 0;
   }
-  .nav-cta:hover { background: var(--coral); }
-  @media (max-width: 560px) { .brand { font-size: 16.5px; gap: 7px; } .brand-dot { width: 28px; height: 28px; font-size: 14px; } .nav-cta { font-size: 12px; padding: 8px 12px; } }
+  .nav-cta:hover { background: var(--coral-hover); }
+  @media (max-width: 560px) {
+    .topbar { font-size: 11px; padding: 6px 10px; }
+    .nav-inner { padding: 9px 12px; }
+    .brand { font-size: 15.5px; gap: 6px; }
+    .brand-dot { width: 26px; height: 26px; font-size: 13px; border-radius: 7px; }
+    .nav-cta { font-size: 12px; padding: 8px 11px; }
+  }
 
-  .container { max-width: 1080px; margin: 0 auto; padding: 28px 18px 80px; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 80px; }
+  @media (max-width: 560px) { .container { padding: 12px 12px 84px; } }
 
   /* Hero */
   .hero {
     background: #FFFFFF;
     border: 2px solid var(--border);
-    border-radius: 28px;
-    padding: 40px 34px;
+    border-radius: 26px;
+    padding: 36px 34px;
     box-shadow: var(--shadow-md);
     display: grid;
     grid-template-columns: 1.18fr 0.88fr;
@@ -116,36 +123,48 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
     border-radius: 50%; background: radial-gradient(circle, rgba(242,184,75,0.18), transparent 70%);
     pointer-events: none;
   }
+  .hero-mob-card { display: none; }
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; text-align: center; padding: 24px 16px; gap: 22px; }
-    .btn { width: 100%; font-size: 15.5px; padding: 16px 18px; }
+    .hero { grid-template-columns: 1fr; text-align: left; padding: 18px 15px 20px; gap: 12px; border-radius: 20px; }
+    .hero-visual { display: none; }
+    .hero-checks { display: none !important; }
+    .hero-mob-card {
+      display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center;
+      background: var(--cream); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; margin: 10px 0 14px;
+    }
+    .hero-mob-card img {
+      width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--border); display: block;
+    }
+    .hero-mob-list { list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 700; color: var(--teal); line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+    .btn { width: 100%; font-size: 16px; padding: 15px 16px; }
   }
   .pill {
     display: inline-flex; align-items: center; gap: 6px;
     background: #FFF3D6; border: 1.5px solid var(--mustard); color: var(--teal-dark);
-    font-weight: 800; font-size: 12px; padding: 6px 14px; border-radius: 999px;
-    letter-spacing: 0.4px; text-transform: uppercase;
+    font-weight: 800; font-size: 11.5px; padding: 5px 12px; border-radius: 999px;
+    letter-spacing: 0.3px; text-transform: uppercase;
   }
   h1 {
-    font-size: clamp(29px, 4.2vw, 46px);
-    line-height: 1.10;
+    font-size: clamp(24px, 4.1vw, 44px);
+    line-height: 1.12;
     color: var(--teal);
-    margin: 14px 0 16px;
+    margin: 10px 0 10px;
     font-weight: 700;
   }
   .highlight-wrap {
     position: relative; display: inline-block; color: var(--coral);
   }
   .highlight-wrap::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 9px;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 8px;
     background: rgba(242,184,75,0.45); border-radius: 99px; z-index: -1;
   }
-  .sub { font-size: 17px; color: var(--muted); margin: 0 0 20px; }
+  .sub { font-size: 16px; color: var(--muted); margin: 0 0 16px; }
+  @media (max-width: 860px) { .sub { font-size: 14px; line-height: 1.45; margin: 0 0 4px; } }
   .hero-checks {
-    display: grid; grid-template-columns: 1fr; gap: 9px; margin: 0 0 24px;
+    display: grid; grid-template-columns: 1fr; gap: 9px; margin: 0 0 22px;
     padding: 0; list-style: none; font-weight: 700; color: var(--teal); font-size: 15px;
   }
-  @media (max-width: 860px) { .hero-checks { justify-items: center; } }
   .hero-checks li { display: flex; align-items: center; gap: 9px; }
   .chk-ico {
     width: 22px; height: 22px; border-radius: 50%; background: #E6F4EC; color: var(--sage);
@@ -186,12 +205,13 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
     cursor: pointer;
   }
   .btn:hover { transform: translateY(-2px); background: var(--coral-hover); box-shadow: 0 14px 28px rgba(224,109,83,0.4); }
-  .btn-sub { font-size: 13px; color: var(--muted); margin-top: 10px; font-weight: 600; }
+  .btn-sub { font-size: 13px; color: var(--muted); margin-top: 9px; font-weight: 700; text-align: center; }
+  @media (min-width: 861px) { .btn-sub { text-align: left; } }
   .trust-row {
-    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px;
-    font-size: 12.5px; font-weight: 700; color: var(--sage);
+    display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px;
+    font-size: 12px; font-weight: 700; color: var(--sage);
   }
-  @media (max-width: 860px) { .trust-row { justify-content: center; } }
+  @media (max-width: 860px) { .trust-row { justify-content: center; font-size: 11.5px; gap: 8px 12px; } }
 
   /* Section Headings */
   section { margin-top: 64px; }
@@ -268,7 +288,14 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
 
   /* Inside Previews Gallery */
   .preview-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 18px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  @media (max-width: 720px) {
+    section { margin-top: 42px; }
+    .preview-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .preview-card { padding: 8px; border-radius: 14px; }
+    .preview-cap { font-size: 12px; margin-top: 7px; }
+    .preview-sub { font-size: 11px; }
   }
   .preview-card {
     background: #FFFFFF; border: 2px solid var(--border); border-radius: 18px;
@@ -386,12 +413,12 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
 </style>
 </head>
 <body>
-  <div class="topbar">SISTEMA 15 MINUTOS SEM TELAS • <span>ACESSO VITALÍCIO IMEDIATO POR R$ 37,00</span></div>
+  <div class="topbar">SISTEMA 15 MIN SEM TELAS • <span>HOJE POR R$ 37,00</span></div>
 
   <header class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand"><span class="brand-dot">✏️</span> Kit Pequeno Traço™</a>
-      <a href="#oferta" class="nav-cta">Ver Oferta (R$ 37)</a>
+      <a class="nav-cta" href="https://pay.cakto.com.br/wn82szi_1490217">COMPRAR • R$ 37</a>
     </div>
   </header>
 
@@ -399,19 +426,27 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
     <!-- 1. HERO -->
     <div class="hero" id="hero">
       <div>
-        <span class="pill">Para crianças de 3 a 7 anos • 6 PDFs</span>
-        <h1>Troque a briga pelo celular por <span class="highlight-wrap">15 minutos diários</span> de foco e prazer no papel.</h1>
-        <p class="sub">Conheça o <strong>Kit Pequeno Traço™</strong>: um sistema progressivo em <strong>4 cadernos prontos para imprimir</strong> que destrava a coordenação motora, o traçado das letras, as primeiras sílabas e a concentração do seu filho — <strong>mesmo sem tempo ou experiência pedagógica.</strong></p>
+        <span class="pill">3 a 7 anos • 6 PDFs prontos p/ imprimir</span>
+        <h1>Troque o celular por <span class="highlight-wrap">15 minutos diários</span> de foco e letras no papel.</h1>
+        <p class="sub">Sistema progressivo com <strong>4 cadernos (110 páginas A4)</strong> que destrava coordenação motora, alfabeto e sílabas — sem precisar de tempo livre.</p>
+        <div class="hero-mob-card">
+          <img src="assets/produto-kit-pequeno-traco-500x500.png" alt="Kit Pequeno Traço - 4 Cadernos Progressivos">
+          <ul class="hero-mob-list">
+            <li>✓ 4 Fases (3 a 7 anos)</li>
+            <li>✓ 110 pág. + Guia dos Pais</li>
+            <li>✓ De <s>R$ 97</s> por <strong style="color:var(--coral);">R$ 37,00</strong></li>
+          </ul>
+        </div>
         <ul class="hero-checks">
           <li><span class="chk-ico">✓</span><span>Rotina pronta de 15 min/dia com começo, meio e fim</span></li>
           <li><span class="chk-ico">✓</span><span>110 páginas A4 em 4 Fases Progressivas + Guia dos Pais</span></li>
-          <li><span class="chk-ico">✓</span><span>Pagamento único de R$ 37,00 (sem mensalidade)</span></li>
+          <li><span class="chk-ico">✓</span><span>Pagamento único de R$ 37,00 (acesso vitalício)</span></li>
         </ul>
-        <a class="btn" href="https://pay.cakto.com.br/wn82szi_1490217">QUERO O KIT PEQUENO TRAÇO™ POR R$ 37,00</a>
-        <div class="btn-sub">De <s>R$ 97,00</s> por apenas R$ 37,00 • ou em até 4x no cartão</div>
+        <a class="btn" id="heroCta" href="https://pay.cakto.com.br/wn82szi_1490217">QUERO BAIXAR O KIT AGORA • R$ 37,00</a>
+        <div class="btn-sub">De <s>R$ 97,00</s> por R$ 37,00 • Pix na hora ou até 8x no cartão</div>
         <div class="trust-row">
           <span>🔒 Checkout Seguro Cakto</span>
-          <span>⚡ Envio Imediato por E-mail</span>
+          <span>⚡ Envio no E-mail</span>
           <span>🛡️ 7 Dias de Garantia</span>
         </div>
       </div>
@@ -420,7 +455,49 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
       </div>
     </div>
 
-    <!-- 2. PROBLEMA -->
+    <!-- 2. VEJA POR DENTRO (PREVIEWS REAIS LOGO APÓS O HERO!) -->
+    <section>
+      <span class="sec-tag">Transparência total • Toque para ampliar</span>
+      <h2>Espie por dentro das folhas reais que você vai baixar</h2>
+      <p class="sec-lead">Nada de imagem genérica: veja 6 páginas reais dos PDFs A4 que chegam no seu e-mail hoje.</p>
+      <div class="preview-grid">
+        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase1-ondas.png')">
+          <img src="assets/previews/prev-fase1-ondas.png" alt="Preview Fase 1 - Ondas Suaves">
+          <div class="preview-cap">Caderno 1 • Fase 1</div>
+          <div class="preview-sub">Mão Firme e Traçados</div>
+        </div>
+        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase2-letra-a.png')">
+          <img src="assets/previews/prev-fase2-letra-a.png" alt="Preview Fase 2 - Letra A">
+          <div class="preview-cap">Caderno 2 • Fase 2</div>
+          <div class="preview-sub">Vogais e Alfabeto A–Z</div>
+        </div>
+        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase3-silabas-b.png')">
+          <img src="assets/previews/prev-fase3-silabas-b.png" alt="Preview Fase 3 - Sílabas">
+          <div class="preview-cap">Caderno 3 • Fase 3</div>
+          <div class="preview-sub">Sílabas e Leitura</div>
+        </div>
+        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase4-simetria.png')">
+          <img src="assets/previews/prev-fase4-simetria.png" alt="Preview Fase 4 - Simetria">
+          <div class="preview-cap">Caderno 4 • Fase 4</div>
+          <div class="preview-sub">Foco, Lógica e Simetria</div>
+        </div>
+        <div class="preview-card" onclick="openZoom('assets/previews/prev-guia-pais.png')">
+          <img src="assets/previews/prev-guia-pais.png" alt="Preview Bônus 1 - Guia dos Pais">
+          <div class="preview-cap">Bônus 1 • 12 Páginas</div>
+          <div class="preview-sub">Guia Prático dos Pais</div>
+        </div>
+        <div class="preview-card" onclick="openZoom('assets/previews/prev-mapa-30-dias.png')">
+          <img src="assets/previews/prev-mapa-30-dias.png" alt="Preview Bônus 2 - Mapa 30 Dias">
+          <div class="preview-cap">Bônus 2 • 4 Páginas</div>
+          <div class="preview-sub">Mapa 30 Dias &amp; Selos</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:22px;">
+        <a class="btn" href="https://pay.cakto.com.br/wn82szi_1490217">QUERO IMPRIMIR HOJE • R$ 37,00</a>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMA -->
     <section>
       <span class="sec-tag">Identificação real</span>
       <h2>Você também sente esse aperto no peito no fim do dia?</h2>
@@ -441,7 +518,7 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE AGE SELECTOR -->
+    <!-- 4. INTERACTIVE AGE SELECTOR -->
     <section>
       <span class="sec-tag">Trilha personalizada por idade</span>
       <h2>Descubra por onde seu filho começa hoje</h2>
@@ -488,46 +565,7 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
       </div>
     </section>
 
-    <!-- 4. VEJA POR DENTRO (PREVIEWS REAIS) -->
-    <section>
-      <span class="sec-tag">Transparência total • Toque para ampliar</span>
-      <h2>Espie por dentro dos cadernos reais que você vai baixar</h2>
-      <p class="sec-lead">Nada de imagens genéricas: essas são páginas reais diagramadas dos PDFs que chegam no seu e-mail hoje.</p>
-      <div class="preview-grid">
-        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase1-ondas.png')">
-          <img src="assets/previews/prev-fase1-ondas.png" alt="Preview Fase 1 - Ondas Suaves">
-          <div class="preview-cap">Caderno 1 • Fase 1</div>
-          <div class="preview-sub">Mão Firme e Traçados</div>
-        </div>
-        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase2-letra-a.png')">
-          <img src="assets/previews/prev-fase2-letra-a.png" alt="Preview Fase 2 - Letra A">
-          <div class="preview-cap">Caderno 2 • Fase 2</div>
-          <div class="preview-sub">Vogais e Alfabeto A–Z</div>
-        </div>
-        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase3-silabas-b.png')">
-          <img src="assets/previews/prev-fase3-silabas-b.png" alt="Preview Fase 3 - Sílabas">
-          <div class="preview-cap">Caderno 3 • Fase 3</div>
-          <div class="preview-sub">Sílabas e Leitura</div>
-        </div>
-        <div class="preview-card" onclick="openZoom('assets/previews/prev-fase4-simetria.png')">
-          <img src="assets/previews/prev-fase4-simetria.png" alt="Preview Fase 4 - Simetria">
-          <div class="preview-cap">Caderno 4 • Fase 4</div>
-          <div class="preview-sub">Foco, Lógica e Simetria</div>
-        </div>
-        <div class="preview-card" onclick="openZoom('assets/previews/prev-guia-pais.png')">
-          <img src="assets/previews/prev-guia-pais.png" alt="Preview Bônus 1 - Guia dos Pais">
-          <div class="preview-cap">Bônus 1 • 12 Páginas</div>
-          <div class="preview-sub">Guia Prático dos Pais</div>
-        </div>
-        <div class="preview-card" onclick="openZoom('assets/previews/prev-mapa-30-dias.png')">
-          <img src="assets/previews/prev-mapa-30-dias.png" alt="Preview Bônus 2 - Mapa 30 Dias">
-          <div class="preview-cap">Bônus 2 • 4 Páginas</div>
-          <div class="preview-sub">Mapa 30 Dias &amp; Selos</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. COMPARAÇÃO -->
+    <!-- 4. COMPARAÇÃO -->
     <section>
       <span class="sec-tag">Diferencial do método</span>
       <h2>Por que o Kit Pequeno Traço™ funciona onde outros falham?</h2>
@@ -598,7 +636,7 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
         <a class="btn" href="https://pay.cakto.com.br/wn82szi_1490217">SIM! QUERO O KIT PEQUENO TRAÇO™ POR R$ 37,00</a>
         <div class="pay-badges">
           <span>⚡ Liberação Imediata no Pix</span>
-          <span>💳 Até 4x no Cartão</span>
+          <span>💳 Até 8x no Cartão</span>
           <span>🔒 Checkout Cakto 100% Seguro</span>
         </div>
       </div>
@@ -653,7 +691,7 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
   </div>
 
   <footer>
-    Kit Pequeno Traço™ • Material educativo digital complementar (não substitui acompanhamento escolar ou clínico) • Suporte: elysson.sp@gmail.com • Produtor: Elison Rian
+    Kit Pequeno Traço™ • Material educativo digital complementar (não substitui acompanhamento escolar ou clínico) • Suporte: elysson.sp@gmail.com
   </footer>
 
   <script>
@@ -670,18 +708,36 @@ fbq('track', 'ViewContent', { content_name: 'Kit Pequeno Traco', value: 37.00, c
     function closeZoom() {
       document.getElementById('zoomModal').classList.remove('open');
     }
-    const heroEl = document.getElementById('hero');
+    const heroCtaEl = document.getElementById('heroCta');
     const stickyEl = document.getElementById('stickyMob');
-    window.addEventListener('scroll', () => {
-      if (!heroEl || !stickyEl) return;
-      const rect = heroEl.getBoundingClientRect();
-      stickyEl.classList.toggle('visible', rect.bottom < 0);
-    }, { passive: true });
+    function syncSticky() {
+      if (!heroCtaEl || !stickyEl) return;
+      const rect = heroCtaEl.getBoundingClientRect();
+      stickyEl.classList.toggle('visible', rect.bottom < 58);
+    }
+    window.addEventListener('scroll', syncSticky, { passive: true });
+    syncSticky();
     document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(a => {
-      a.addEventListener('click', () => {
+      a.addEventListener('click', (e) => {
+        const rawHref = a.getAttribute('href');
+        let finalHref = rawHref;
+        try {
+          const cur = new URLSearchParams(window.location.search);
+          if ([...cur].length) {
+            const u = new URL(rawHref);
+            cur.forEach((v, k) => { if (!u.searchParams.has(k)) u.searchParams.append(k, v); });
+            finalHref = u.toString();
+          }
+        } catch (_) {}
         if (typeof fbq === 'function') {
           fbq('track', 'InitiateCheckout', { content_name: 'Kit Pequeno Traco', value: 37.00, currency: 'BRL' });
+          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+            e.preventDefault();
+            setTimeout(() => { window.location.href = finalHref; }, 180);
+            return;
+          }
         }
+        if (finalHref !== rawHref) a.setAttribute('href', finalHref);
       });
     });
   </script>
